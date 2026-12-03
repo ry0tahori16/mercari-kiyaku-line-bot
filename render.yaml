@@ -1,0 +1,18 @@
+services:
+  - type: web
+    name: mercari-kiyaku-line-bot
+    runtime: python
+    plan: free
+    region: singapore
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn app:app --workers 1 --threads 4 --timeout 120
+    healthCheckPath: /health
+    envVars:
+      - key: LINE_CHANNEL_SECRET
+        sync: false
+      - key: LINE_CHANNEL_ACCESS_TOKEN
+        sync: false
+      - key: DIFY_API_KEY
+        sync: false
+      - key: DIFY_API_URL
+        value: https://api.dify.ai/v1
