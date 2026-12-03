@@ -43,10 +43,13 @@ Dify チャットフロー（変更しない）
 - [ ] LINE Official Account Manager の応答設定（チャット：オフ／応答メッセージ：オフ／Webhook：オン）
 - [x] Dify の API キーを `.env` の `DIFY_API_KEY=` に貼る
 - [x] 手元で Dify につながるか確認（2026-12-03：規約に沿った回答と、2問目で前の話を引き継ぐことを確認）
-- [ ] GitHub に上げる
-- [ ] Render にデプロイ
-- [ ] LINE Developers で Webhook URL を `https://<Renderのアドレス>/callback` に変更
-- [ ] LINE で動作確認
+- [x] GitHub に上げる（公開：https://github.com/ry0tahori16/mercari-kiyaku-line-bot 、.env が無いことを確認）
+- [x] Render にデプロイ（https://mercari-kiyaku-line-bot.onrender.com 、/health は 200）
+- [x] Render の Environment に認証情報を入れる（正しい署名の呼び出しが 200 になることを確認）
+- [x] LINE Developers で Webhook URL を `https://mercari-kiyaku-line-bot.onrender.com/callback` に設定（検証：成功）
+  - 2026-12-03 チャネルシークレットが途中で再発行されていて 400 になった。Render を新しい値に直して解決。手元の .env も新しい値に揃える
+- [x] 「Webhookの利用」をオン
+- [x] LINE で動作確認（2026-12-03：友だち追加して質問し、回答が返ってきた）
 - [ ] 課題提出用の記事
 
 ## 手元で動かす
